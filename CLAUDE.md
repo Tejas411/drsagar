@@ -119,12 +119,11 @@ Inner pages carry a small `AboutPage`/`ContactPage`/`WebPage` node pointing back
 
 ## Analytics wiring
 
-GA4 (`gtag.js`) and Search Console verification are both wired with placeholder IDs
-(`G-XXXXXXXXXX`, `REPLACE_WITH_YOUR_SEARCH_CONSOLE_CODE`) — check `index.html` `<head>`
-before assuming analytics are live. The GA snippet is copied into every `.html` file;
-the Search Console tag is on `index.html` only. See README.md "Analytics setup" for the exact
-activation steps; don't remove the placeholders, they're intentional until a human
-completes setup.
+GA4 is **live** with Measurement ID `G-115DKGYJL8` (set 2026-12-20). The gtag snippet is
+copied into every `.html` file (ID appears twice per file): change them all together.
+Search Console verification is still a placeholder (`REPLACE_WITH_YOUR_SEARCH_CONSOLE_CODE`,
+`index.html` only) — don't remove it; it's intentional until a human completes setup.
+See README.md "Analytics setup".
 
 ## Duplication points — edit everywhere or not at all
 

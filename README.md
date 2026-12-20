@@ -58,10 +58,10 @@ The old Wix site loaded ~1MB across 115 requests for one simple page. To keep th
 
 ## Analytics setup (Google Search Console + GA4)
 
-Both are wired into `index.html` with placeholders — nothing will report data until you complete these steps:
+GA4 is live; Search Console is still a placeholder.
 
 1. **Search Console**: go to [search.google.com/search-console](https://search.google.com/search-console), add `drsagarkolhe.com` as a property, choose the "HTML tag" verification method, and copy the code it gives you into the `<meta name="google-site-verification" content="...">` tag near the top of `<head>` in `index.html`. Once the site is live, submit `sitemap.xml` from within Search Console.
-2. **GA4**: create a property at [analytics.google.com](https://analytics.google.com) and get its Measurement ID (looks like `G-XXXXXXXXXX`). Replace `G-XXXXXXXXXX` in **both** places it appears near the bottom of `<head>` (the `<script src=...>` URL and the `gtag('config', ...)` call), in **every** `.html` file: `index.html`, `about.html`, `contact.html` and `terms.html`.
+2. **GA4** (done): the site reports to Measurement ID `G-115DKGYJL8`. It appears twice near the bottom of `<head>` (the `<script src=...>` URL and the `gtag('config', ...)` call) in **every** `.html` file: `index.html`, `about.html`, `contact.html` and `terms.html`. If the property ever changes, replace it in all eight places. In GA4 Admin, register `method` and `location` as event-scoped custom dimensions and mark `contact_click` as a key event, so the button clicks can be broken down in reports.
 3. Once both are wired up, every Call/WhatsApp button click across the site (header, hero, service cards, locations, footer, mobile sticky bar) automatically reports a `contact_click` GA4 event with which method and which section it came from — that's what answers "which part of the site actually drives contact attempts," not just raw pageviews.
 
 ## Adding pages later
