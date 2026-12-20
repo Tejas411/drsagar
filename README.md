@@ -3,12 +3,16 @@
 Plain HTML/CSS/JS. No build step, no framework, no npm dependency to run or edit this site — everything in this folder is exactly what gets deployed.
 
 ```
-index.html          the entire page
+index.html          the main page
+about.html, contact.html, terms.html   inner pages, linked from every footer
 css/style.css        all styles (design tokens at the top)
 js/main.js            mobile menu + analytics click tracking
+js/webmcp.js          tools for AI agents running in the visitor's browser (WebMCP)
 img/                   hero photo, OG image, app icons
 favicon.svg / .ico, apple-touch-icon.png, site.webmanifest
 robots.txt, sitemap.xml
+llms.txt, index.md     summary + Markdown copy of the homepage, for AI agents
+_headers, functions/   Cloudflare Pages config (see Deployment)
 ```
 
 ## Previewing locally
@@ -35,6 +39,12 @@ These are intentionally left as honest placeholders rather than invented — sea
 - **Testimonials section** — no fake reviews were added on purpose. Real ones can go directly into `#testimonials` as more `.card` blocks once collected.
 - **Location addresses** — only "Kudal, Maharashtra" / "Sawantwadi, Maharashtra" are on record; exact street address + PIN code for both clinics should be added to the location cards and to the JSON-LD block in `<head>` once confirmed.
 - **LinkedIn** — icon markup exists but is commented out in the footer (search `LINKEDIN_URL_HERE`) because no verified profile URL was available. Uncomment and fill in once you have it.
+- **Profile links for AI agents and Google (`sameAs`)** — search `SAMEAS_URLS_HERE` in `index.html`. Add a `"sameAs": [...]` list to the Physician node in the JSON-LD with the doctor's real profile URLs (Google Business Profile, Practo, LinkedIn, hospital pages).
+- **Terms & privacy page** — `terms.html` was written from what the site actually does, but it has not been reviewed by a lawyer (search `LEGAL_REVIEW`). Get it checked, and bump its "Last updated" date whenever it changes.
+
+### Pages and files that repeat homepage facts
+
+Phone numbers, email, clinic hours and the FAQ are repeated in `about.html`, `contact.html`, `terms.html`, `index.md` and `llms.txt`. When a fact changes, use find-in-files across the whole folder. `index.md` is the Markdown copy AI agents read, so keep it matching `index.html`. `js/webmcp.js` needs no edits: it reads the JSON-LD block in `index.html`.
 
 ### Image publishing rule
 
@@ -49,7 +59,7 @@ The old Wix site loaded ~1MB across 115 requests for one simple page. To keep th
 Both are wired into `index.html` with placeholders — nothing will report data until you complete these steps:
 
 1. **Search Console**: go to [search.google.com/search-console](https://search.google.com/search-console), add `drsagarkolhe.com` as a property, choose the "HTML tag" verification method, and copy the code it gives you into the `<meta name="google-site-verification" content="...">` tag near the top of `<head>` in `index.html`. Once the site is live, submit `sitemap.xml` from within Search Console.
-2. **GA4**: create a property at [analytics.google.com](https://analytics.google.com) and get its Measurement ID (looks like `G-XXXXXXXXXX`). Replace `G-XXXXXXXXXX` in **both** places it appears near the bottom of `<head>` in `index.html` (the `<script src=...>` URL and the `gtag('config', ...)` call).
+2. **GA4**: create a property at [analytics.google.com](https://analytics.google.com) and get its Measurement ID (looks like `G-XXXXXXXXXX`). Replace `G-XXXXXXXXXX` in **both** places it appears near the bottom of `<head>` (the `<script src=...>` URL and the `gtag('config', ...)` call), in **every** `.html` file: `index.html`, `about.html`, `contact.html` and `terms.html`.
 3. Once both are wired up, every Call/WhatsApp button click across the site (header, hero, service cards, locations, footer, mobile sticky bar) automatically reports a `contact_click` GA4 event with which method and which section it came from — that's what answers "which part of the site actually drives contact attempts," not just raw pageviews.
 
 ## Adding pages later
@@ -73,4 +83,17 @@ When that day comes: copy everything between the `<!-- ===== SITE HEADER ===== -
 
 ## Deployment
 
-Any static host works (Netlify, Vercel, GitHub Pages, Cloudflare Pages, or traditional cPanel hosting) — just upload this folder as-is. The domain currently points at Wix; cutting DNS over to a new host is a separate, deliberate step to take once you're happy with the new site — confirm before changing anything DNS-related, since that affects the live site and email (if `@drsagarkolhe.com` addresses are ever added). Make sure whatever host you choose 301-redirects `www.drsagarkolhe.com` to the canonical `https://drsagarkolhe.com/`.
+The chosen host is **Cloudflare Pages**. Connect this GitHub repo in the Cloudflare dashboard (Workers & Pages → Create → Pages → Connect to Git) with **no build command** and **build output directory `/`**. Use the Git connection (or `npx wrangler pages deploy .`), not the drag-and-drop upload: drag-and-drop ignores the `functions/` folder, and that folder is what returns the Markdown version of the homepage to AI agents.
+
+Two Cloudflare-specific files:
+- `_headers` sets response headers: the `Link` header on the homepage that points agents at `index.md` and `llms.txt`, and the content types for those two files.
+- `functions/index.js` runs only for the homepage. When an AI agent asks for Markdown (`Accept: text/markdown`), it returns `index.md`; browsers still get `index.html`.
+
+To check after deploying:
+
+```
+curl -sI https://drsagarkolhe.com/ | grep -i link
+curl -s -H "Accept: text/markdown" https://drsagarkolhe.com/ | head -5
+```
+
+Any other static host still serves the site itself fine, but without those two files' behaviour. The domain currently points at Wix; cutting DNS over to a new host is a separate, deliberate step to take once you're happy with the new site — confirm before changing anything DNS-related, since that affects the live site and email (if `@drsagarkolhe.com` addresses are ever added). Make sure whatever host you choose 301-redirects `www.drsagarkolhe.com` to the canonical `https://drsagarkolhe.com/`.

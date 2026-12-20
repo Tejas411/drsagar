@@ -1,0 +1,17 @@
+# Dr. Sagar Kolhe - Consultant Urologist & Andrologist
+
+> Dr. Sagar Kolhe (MBBS, MS General Surgery, MCh Urology) is a consultant urologist and andrologist in Sindhudurg district, Maharashtra, India. He consults at Om Kartavya Sadhana Hospital, Kudal (Monday–Friday) and Swaroop Hospital, Sawantwadi (Monday and Friday afternoons). Appointments are booked by phone or WhatsApp on +91 8208287344; no referral is needed.
+
+Conditions treated: kidney stones, enlarged prostate (TURP), urethral stricture, urologic cancers (renal, bladder, prostate, testicular), and male sexual health & infertility. Consultations in Marathi, Malvani, Hindi, English and Tamil. Clinic timings can change, so patients should call ahead to confirm.
+
+## Pages
+
+- [Homepage (Markdown)](https://drsagarkolhe.com/index.md): the full homepage as Markdown: profile, conditions treated, both clinics with phone numbers and timings, patient feedback, and FAQ
+- [About](https://drsagarkolhe.com/about): background, education and training, languages
+- [Contact & appointments](https://drsagarkolhe.com/contact): phone, WhatsApp, email, clinic addresses, timings and directions
+- [Terms of use & privacy](https://drsagarkolhe.com/terms): medical disclaimer, privacy and content-use terms
+
+## Optional
+
+- [Homepage (HTML)](https://drsagarkolhe.com/): includes schema.org JSON-LD (Physician, MedicalClinic, FAQPage)
+- [Sitemap](https://drsagarkolhe.com/sitemap.xml)

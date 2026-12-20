@@ -1,0 +1,13 @@
+# Cloudflare Pages response headers (https://developers.cloudflare.com/pages/configuration/headers/).
+# Not served as a file. The homepage Link header is also set by functions/index.js
+# (which handles "/" so it can return Markdown); this rule is the fallback if
+# Functions aren't deployed, e.g. after a drag-and-drop dashboard upload.
+
+/
+  Link: </index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"
+
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8

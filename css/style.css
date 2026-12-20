@@ -194,6 +194,33 @@ button {
   box-shadow: var(--shadow-md);
 }
 
+/* Inner pages (about / contact / terms): title band + readable text column */
+.page-intro {
+  background: var(--color-surface);
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.page-intro h1 { margin-bottom: var(--space-3); }
+
+.page-intro__lede {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  max-width: 640px;
+  margin: 0;
+}
+
+.prose { max-width: 720px; }
+.prose h2 { font-size: 1.35rem; margin-top: var(--space-7); }
+.prose h2:first-child { margin-top: 0; }
+.prose__meta { color: var(--color-text-muted); font-size: 0.92rem; }
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
 /* -------------------- 4. Skip link -------------------- */
 .skip-link {
   position: absolute;
@@ -806,6 +833,15 @@ button {
   flex-wrap: wrap;
 }
 
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.footer__links a { color: rgba(255,255,255,0.75); }
+.footer__links a:hover { color: #fff; }
+
 /* -------------------- 15. Mobile sticky bar -------------------- */
 .mobile-sticky-bar {
   position: fixed;
@@ -878,6 +914,8 @@ button {
   .section { padding-block: var(--space-6); }
 
   .hero { padding-block: var(--space-4) var(--space-5); }
+
+  .page-intro { padding-block: var(--space-6) var(--space-5); }
 
   .hero__portrait-wrap {
     order: 1;
