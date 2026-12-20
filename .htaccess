@@ -47,7 +47,9 @@ AddCharset utf-8 .md .txt
 # tells caches (including Hostinger's CDN) that "/" has an HTML and a Markdown form.
 <IfModule mod_headers.c>
   <FilesMatch "^index\.(html|md)$">
-    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    # Single quotes outside, so the inner double quotes need no escaping
+    # (Hostinger's LiteSpeed sends \" through literally).
+    Header set Link '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
     Header merge Vary "Accept"
   </FilesMatch>
 </IfModule>
