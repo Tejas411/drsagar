@@ -10,8 +10,9 @@ patterns, not from tooling enforcing them.
 A marketing/info site for Dr. Sagar Kolhe (consultant urologist & andrologist,
 Kudal & Sawantwadi, Sindhudurg): one main page plus small About, Contact and Terms
 pages. Plain HTML/CSS/JS. No framework, no bundler, no package.json, no build step —
-what's in this folder is exactly what gets deployed. The chosen host is **Cloudflare
-Pages** (the only host-specific files are `_headers` and `functions/`).
+what's in this folder is exactly what gets deployed. The live site is on **Hostinger**
+web hosting (LiteSpeed behind Hostinger's CDN); pushes to `main` go live within
+minutes. The only host-specific file is `.htaccess`.
 
 ## File map
 
@@ -26,11 +27,11 @@ js/webmcp.js         WebMCP tools for in-browser AI agents (homepage only), see 
 img/                 hero portrait (.jpg + .webp), OG image, app icons
 favicon.svg / .ico, apple-touch-icon.png, site.webmanifest
 robots.txt           includes the Content-Signal line (search=yes, ai-input=yes, ai-train=no)
-sitemap.xml          extensionless URLs (/about, /contact, /terms), as Cloudflare Pages serves them
+sitemap.xml          clean URLs (/about, /contact, /terms), served by .htaccess rewrites
 llms.txt             agent-facing site summary + links to key pages
 index.md             Markdown copy of the homepage, served to agents (see "Agent readiness")
-_headers             Cloudflare Pages response headers (Link header, .md/.txt content types)
-functions/index.js   Cloudflare Pages Function for "/" only: Markdown negotiation + Link header
+.htaccess            Hostinger server config: www->apex, clean URLs, Markdown negotiation,
+                     Link header, .md content type, blocks CLAUDE.md/README.md/.claude/
 README.md            editing/deployment instructions for a human maintainer
 ```
 
@@ -60,10 +61,10 @@ comment (everything else). Find a section by searching its `id`:
 
 The inner pages (`about.html`, `contact.html`, `terms.html`) carry identical copies
 of the icon sprite, site header, site footer and sticky bar, with header links
-rewritten to `/#services`, `/about.html` etc. and the brand linking to `/`. Each
-opens with a `.page-intro` band; `terms.html` uses a `.prose` column. Inner-page
-links use `/about.html`-style paths so a plain local server works; Cloudflare Pages
-redirects them to the extensionless canonical URL.
+rewritten to `/#services`, `/about` etc. and the brand linking to `/`. Each
+opens with a `.page-intro` band; `terms.html` uses a `.prose` column. Links to inner
+pages always use the clean form (`/about`, `/contact`, `/terms`), never `.html`:
+`.htaccess` serves `about.html` at `/about` and 301-redirects `/about.html` there.
 
 An inlined SVG `<symbol>` sprite sits right after `<body>` (before the skip link).
 All icons throughout the page reference it via `<svg class="icon"><use href="#icon-NAME"></use></svg>` — never inline a new one-off SVG; add a new `<symbol>` to the sprite instead so it stays reusable and stroke/fill styling stays consistent via `.icon` CSS.
@@ -113,7 +114,7 @@ Inner pages carry a small `AboutPage`/`ContactPage`/`WebPage` node pointing back
 ## Agent readiness
 
 - **WebMCP** (`js/webmcp.js`, loaded only by `index.html`): registers five read-only tools via `navigator.modelContext.registerTool()` — `get_doctor_profile`, `get_clinic_locations`, `get_contact_options`, `get_faq`, `create_whatsapp_booking_link` (builds a link; sends nothing). All data comes from the JSON-LD, so there is nothing to update here when facts change. No-ops in browsers without WebMCP. It is deliberately separate from `main.js`.
-- **Markdown**: `functions/index.js` returns `index.md` when a request to `/` prefers `text/markdown` in `Accept`, and adds a `Link` header pointing at `index.md` and `llms.txt` (`_headers` sets the same Link as a fallback). Functions only deploy via Git integration or `wrangler pages deploy`, not drag-and-drop upload.
+- **Markdown**: `.htaccess` rewrites `/` to `index.md` when the `Accept` header lists `text/markdown` first (or asks for Markdown but not HTML), and adds a `Link` header plus `Vary: Accept` on the homepage. A syntax error in `.htaccess` returns HTTP 500 for the whole site, so check the live site after every edit to it.
 - **MCP Server Card** (`/.well-known/mcp/server-card.json`): intentionally not published — there is no MCP server, and a card must point at a real endpoint.
 
 ## Analytics wiring

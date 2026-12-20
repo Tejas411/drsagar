@@ -1,0 +1,53 @@
+# drsagarkolhe.com - server config for Hostinger (LiteSpeed, Apache-compatible).
+# Hostinger reads this file from the site root on every request; a syntax error
+# here takes the whole site down (HTTP 500), so check the live site after editing.
+# HTTP -> HTTPS is already handled by Hostinger, so it is not repeated here.
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+
+# ---- Content types ---------------------------------------------------------
+AddType text/markdown .md
+AddCharset utf-8 .md .txt
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # ---- 1. Canonical host: www -> apex ----------------------------------------
+  RewriteCond %{HTTP_HOST} ^www\.drsagarkolhe\.com$ [NC]
+  RewriteRule ^(.*)$ https://drsagarkolhe.com/$1 [R=301,L]
+
+  # ---- 2. Keep repo-only files private ----------------------------------------
+  # Maintainer notes and tooling config are in the repo but not part of the site.
+  RewriteRule ^(CLAUDE\.md|README\.md|\.claude/.*|\.git.*)$ - [F,L]
+
+  # ---- 3. Markdown for AI agents ----------------------------------------------
+  # A request for the homepage whose Accept header lists text/markdown first, or
+  # asks for Markdown and not HTML, gets index.md instead of index.html.
+  # Browsers never send text/markdown, so visitors always get the HTML page.
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{HTTP_ACCEPT} ^\s*text/markdown [NC,OR]
+  RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+  RewriteRule ^(index\.html)?$ /index.md [L]
+
+  # ---- 4. Clean URLs: /about serves about.html ---------------------------------
+  # Old .html addresses redirect to the clean one (index.html -> /).
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^ / [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+  # Then serve /about from about.html (only when that file exists).
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+# ---- 5. Advertise the agent-readable versions on the homepage ------------------
+# RFC 8288 Link header pointing at the Markdown copy and llms.txt. Vary: Accept
+# tells caches (including Hostinger's CDN) that "/" has an HTML and a Markdown form.
+<IfModule mod_headers.c>
+  <FilesMatch "^index\.(html|md)$">
+    Header set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header merge Vary "Accept"
+  </FilesMatch>
+</IfModule>

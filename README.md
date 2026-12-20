@@ -12,7 +12,7 @@ img/                   hero photo, OG image, app icons
 favicon.svg / .ico, apple-touch-icon.png, site.webmanifest
 robots.txt, sitemap.xml
 llms.txt, index.md     summary + Markdown copy of the homepage, for AI agents
-_headers, functions/   Cloudflare Pages config (see Deployment)
+.htaccess             Hostinger server config (see Deployment)
 ```
 
 ## Previewing locally
@@ -24,6 +24,8 @@ python -m http.server 8000
 ```
 
 then open `http://localhost:8000`. (Any static server works — `npx serve` is a fine alternative if you have Node installed.)
+
+Links to the inner pages use clean addresses (`/about`, `/contact`, `/terms`), which only the live server's `.htaccess` understands. With `python -m http.server`, open them as `/about.html` etc. instead; `npx serve` handles clean addresses on its own. Nothing in `.htaccess` (redirects, Markdown for agents, Link header) runs locally — check those on the live site after pushing.
 
 ## Editing content
 
@@ -83,17 +85,23 @@ When that day comes: copy everything between the `<!-- ===== SITE HEADER ===== -
 
 ## Deployment
 
-The chosen host is **Cloudflare Pages**. Connect this GitHub repo in the Cloudflare dashboard (Workers & Pages → Create → Pages → Connect to Git) with **no build command** and **build output directory `/`**. Use the Git connection (or `npx wrangler pages deploy .`), not the drag-and-drop upload: drag-and-drop ignores the `functions/` folder, and that folder is what returns the Markdown version of the homepage to AI agents.
+The live site is on **Hostinger** web hosting, deployed from this GitHub repo: pushing to `main` updates https://drsagarkolhe.com within a few minutes.
 
-Two Cloudflare-specific files:
-- `_headers` sets response headers: the `Link` header on the homepage that points agents at `index.md` and `llms.txt`, and the content types for those two files.
-- `functions/index.js` runs only for the homepage. When an AI agent asks for Markdown (`Accept: text/markdown`), it returns `index.md`; browsers still get `index.html`.
+The one Hostinger-specific file is **`.htaccess`**, which the server reads on every request. It:
+- redirects `www.drsagarkolhe.com` to `https://drsagarkolhe.com/`;
+- serves `about.html` at `/about` (same for contact and terms) and redirects the `.html` addresses there;
+- returns `index.md` instead of the homepage when an AI agent asks for Markdown (`Accept: text/markdown`), while browsers still get `index.html`;
+- adds a `Link` header on the homepage pointing at `index.md` and `llms.txt`;
+- blocks `CLAUDE.md`, `README.md` and `.claude/`, which are repo notes, not site pages.
 
-To check after deploying:
+**A typo in `.htaccess` makes the whole site return an error (HTTP 500).** After any change to it, push and check the live site straight away; if it's broken, revert the commit and push again.
+
+To check after deploying (PowerShell — note `curl.exe`, not `curl`):
 
 ```
-curl -sI https://drsagarkolhe.com/ | grep -i link
-curl -s -H "Accept: text/markdown" https://drsagarkolhe.com/ | head -5
+curl.exe -sI https://drsagarkolhe.com/
+curl.exe -s -H "Accept: text/markdown" https://drsagarkolhe.com/
+curl.exe -sI https://drsagarkolhe.com/about
 ```
 
-Any other static host still serves the site itself fine, but without those two files' behaviour. The domain currently points at Wix; cutting DNS over to a new host is a separate, deliberate step to take once you're happy with the new site — confirm before changing anything DNS-related, since that affects the live site and email (if `@drsagarkolhe.com` addresses are ever added). Make sure whatever host you choose 301-redirects `www.drsagarkolhe.com` to the canonical `https://drsagarkolhe.com/`.
+The first should include a `Link:` line, the second should print Markdown, the third should return `200`.
