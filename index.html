@@ -42,9 +42,9 @@
 <!-- Structured data: one Physician (also typed LocalBusiness, so agents that don't
      resolve schema.org subtypes still see the business) + two MedicalClinic
      locations, cross-linked. js/webmcp.js reads this block to answer agent queries.
-     SAMEAS_URLS_HERE: add a "sameAs": [ ... ] array to the Physician node with the
-     doctor's verified external profiles (Google Business Profile, Practo, LinkedIn,
-     hospital profile pages). Only real URLs: never guess one.
+     sameAs lists the doctor's verified external profiles. Google Business Profile is
+     in (cid link, verified 2026-12-20). Add more as they're confirmed (Practo,
+     LinkedIn, hospital profile pages). Only real URLs: never guess one.
      Validate after editing at https://search.google.com/test/rich-results -->
 <script type="application/ld+json">
 {
@@ -60,6 +60,9 @@
       "image": "https://drsagarkolhe.com/img/hero-portrait.jpg",
       "logo": "https://drsagarkolhe.com/img/icon-512.png",
       "url": "https://drsagarkolhe.com/",
+      "sameAs": [
+        "https://www.google.com/maps?cid=3244033205582092056"
+      ],
       "telephone": "+91-8208287344",
       "email": "ragasehlok@gmail.com",
       "address": {

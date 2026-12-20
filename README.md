@@ -41,7 +41,7 @@ These are intentionally left as honest placeholders rather than invented — sea
 - **Testimonials section** — no fake reviews were added on purpose. Real ones can go directly into `#testimonials` as more `.card` blocks once collected.
 - **Location addresses** — only "Kudal, Maharashtra" / "Sawantwadi, Maharashtra" are on record; exact street address + PIN code for both clinics should be added to the location cards and to the JSON-LD block in `<head>` once confirmed.
 - **LinkedIn** — icon markup exists but is commented out in the footer (search `LINKEDIN_URL_HERE`) because no verified profile URL was available. Uncomment and fill in once you have it.
-- **Profile links for AI agents and Google (`sameAs`)** — search `SAMEAS_URLS_HERE` in `index.html`. Add a `"sameAs": [...]` list to the Physician node in the JSON-LD with the doctor's real profile URLs (Google Business Profile, Practo, LinkedIn, hospital pages).
+- **More profile links for AI agents and Google (`sameAs`)** — the Google Business Profile is already listed in the `"sameAs"` array of the Physician node in `index.html`'s JSON-LD. Add other real profile URLs there as they're confirmed (Practo, LinkedIn, hospital pages).
 - **Terms & privacy page** — `terms.html` was written from what the site actually does, but it has not been reviewed by a lawyer (search `LEGAL_REVIEW`). Get it checked, and bump its "Last updated" date whenever it changes.
 
 ### Pages and files that repeat homepage facts

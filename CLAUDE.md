@@ -108,7 +108,7 @@ Inner pages carry a small `AboutPage`/`ContactPage`/`WebPage` node pointing back
 `#physician` and `#website`. Hard rules:
 1. The `FAQPage` `mainEntity` list must stay in sync with the visible `#faq` section — every `<details>` should have a matching `Question`/`acceptedAnswer` pair, verbatim.
 2. Re-validate at https://search.google.com/test/rich-results after any edit to this block.
-3. `sameAs` is intentionally absent until verified profile URLs exist — see the `SAMEAS_URLS_HERE` comment above the block. Never add a guessed URL.
+3. `sameAs` on the Physician node holds only verified profiles (currently the Google Business Profile, as a `maps?cid=` link). Never add a guessed URL.
 4. `js/webmcp.js` reads this block at runtime (physician, clinics, hours, FAQ), so its shape matters: keep the `@type` names and property names it reads.
 
 ## Agent readiness
